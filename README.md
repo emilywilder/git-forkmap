@@ -1,4 +1,4 @@
-# git_branch_graph
+# git-forkmap
 
 A single-file Python script that draws how your branches fork from `main`, as a [Graphviz](https://graphviz.org/) diagram, including branches stacked on top of other branches.
 
@@ -24,8 +24,8 @@ A single-file Python script that draws how your branches fork from `main`, as a 
 Requires [uv](https://docs.astral.sh/uv/) and Graphviz (the `dot` program) for rendering images. The script declares its own dependencies with [inline script metadata (PEP 723)](https://peps.python.org/pep-0723/), so uv installs GitPython and graphviz into a cached environment on first run. There's nothing else to set up.
 
 ```sh
-curl -O https://raw.githubusercontent.com/emilywilder/git_branch_graph/main/git_branch_graph.py
-chmod +x git_branch_graph.py     # optional: its shebang runs it with `uv run --script`
+curl -O https://raw.githubusercontent.com/emilywilder/git-forkmap/main/git-forkmap.py
+chmod +x git-forkmap.py        # optional: its shebang runs it with `uv run --script`
 ```
 
 ## Usage
@@ -33,7 +33,7 @@ chmod +x git_branch_graph.py     # optional: its shebang runs it with `uv run --
 Run it from inside any git repository:
 
 ```text
-uv run git_branch_graph.py [-b BASE] [-t TITLE] [-o OUTPUT] [branch-or-pattern ...]
+uv run git-forkmap.py [-b BASE] [-t TITLE] [-o OUTPUT] [branch-or-pattern ...]
 ```
 
 | Option | Meaning |
@@ -47,16 +47,26 @@ Examples:
 
 ```sh
 # Every local branch against main, as an SVG
-uv run git_branch_graph.py -o branches.svg
+uv run git-forkmap.py -o branches.svg
 
 # Only feature branches, against develop
-uv run git_branch_graph.py -b develop -o features.png 'feat/'
+uv run git-forkmap.py -b develop -o features.png 'feat/'
 
 # DOT source to stdout, for further editing
-uv run git_branch_graph.py > branches.dot
+uv run git-forkmap.py > branches.dot
 ```
 
 Branches that share no history with the base are skipped with a warning.
+
+### As a git subcommand
+
+Put the script on your `PATH` as `git-forkmap` and git picks it up as a subcommand:
+
+```sh
+chmod +x git-forkmap.py
+ln -s "$PWD/git-forkmap.py" ~/.local/bin/git-forkmap
+git forkmap -o branches.svg
+```
 
 ## Built with
 

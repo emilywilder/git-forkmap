@@ -10,7 +10,7 @@ local branch is drawn. The base defaults to main, then master. The graph starts 
 point where a drawn branch leaves the base, and each commit links to its parents, so a branch
 built on another branch, or one with merges, is drawn as git sees it.
 
-    git_branch_graph.py [-b base] [-t title] [-o file] [branch-or-pattern ...] > branches.dot
+    git-forkmap.py [-b base] [-t title] [-o file] [branch-or-pattern ...] > branches.dot
 """
 
 import argparse
