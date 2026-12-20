@@ -1,6 +1,6 @@
 # git-forkmap
 
-A single-file Python script that draws how your branches fork from `main`, as a [Graphviz](https://graphviz.org/) diagram, including branches stacked on top of other branches.
+A small Python command that draws how your branches fork from `main`, as a [Graphviz](https://graphviz.org/) diagram, including branches stacked on top of other branches.
 
 ![Branches forking from main](docs/example.svg)
 
@@ -21,19 +21,21 @@ A single-file Python script that draws how your branches fork from `main`, as a 
 
 ## Install
 
-Requires [uv](https://docs.astral.sh/uv/) and Graphviz (the `dot` program) for rendering images. The script declares its own dependencies with [inline script metadata (PEP 723)](https://peps.python.org/pep-0723/), so uv installs GitPython and graphviz into a cached environment on first run. There's nothing else to set up.
+Requires [uv](https://docs.astral.sh/uv/) and Graphviz (the `dot` program) for rendering images.
 
 ```sh
-curl -O https://raw.githubusercontent.com/emilywilder/git-forkmap/main/git-forkmap.py
-chmod +x git-forkmap.py        # optional: its shebang runs it with `uv run --script`
+uv tool install git-forkmap     # from PyPI, once published
+just install                    # or from a checkout of this repo
 ```
+
+This puts `git-forkmap` on your `PATH` (make sure `~/.local/bin` is on it; `uv tool update-shell` does that), and git then picks it up as a subcommand: `git forkmap`.
 
 ## Usage
 
 Run it from inside any git repository:
 
 ```text
-uv run git-forkmap.py [-b BASE] [-t TITLE] [-o OUTPUT] [branch-or-pattern ...]
+git-forkmap [-b BASE] [-t TITLE] [-o OUTPUT] [branch-or-pattern ...]
 ```
 
 | Option | Meaning |
@@ -47,30 +49,28 @@ Examples:
 
 ```sh
 # Every local branch against main, as an SVG
-uv run git-forkmap.py -o branches.svg
+git-forkmap -o branches.svg
 
 # Only feature branches, against develop
-uv run git-forkmap.py -b develop -o features.png 'feat/'
+git-forkmap -b develop -o features.png 'feat/'
 
 # DOT source to stdout, for further editing
-uv run git-forkmap.py > branches.dot
+git-forkmap > branches.dot
 ```
 
 Branches that share no history with the base are skipped with a warning.
 
 ### As a git subcommand
 
-Put the script on your `PATH` as `git-forkmap` and git picks it up as a subcommand:
+Because the command is named `git-forkmap`, git runs it as `git forkmap`:
 
 ```sh
-chmod +x git-forkmap.py
-ln -s "$PWD/git-forkmap.py" ~/.local/bin/git-forkmap
 git forkmap -o branches.svg
 ```
 
 ## Built with
 
-- Python 3.11, run as a self-contained [uv script](https://docs.astral.sh/uv/guides/scripts/)
+- Python 3.11, packaged with [uv](https://docs.astral.sh/uv/)
 - [GitPython](https://gitpython.readthedocs.io/) for merge bases and commit walks
 - [graphviz](https://graphviz.readthedocs.io/) for building and rendering the graph
 

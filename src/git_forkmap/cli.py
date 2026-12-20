@@ -1,8 +1,3 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.11"
-# dependencies = ["GitPython>=3.1.40", "graphviz>=0.20"]
-# ///
 """Draw how branches fork from a base branch, as a Graphviz graph.
 
 Branches are local branch names or for-each-ref patterns ('todo*', 'feat/'); with none, every
@@ -10,7 +5,7 @@ local branch is drawn. The base defaults to main, then master. The graph starts 
 point where a drawn branch leaves the base, and each commit links to its parents, so a branch
 built on another branch, or one with merges, is drawn as git sees it.
 
-    git-forkmap.py [-b base] [-t title] [-o file] [branch-or-pattern ...] > branches.dot
+    git-forkmap [-b base] [-t title] [-o file] [branch-or-pattern ...] > branches.dot
 """
 
 import argparse
