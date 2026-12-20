@@ -16,6 +16,8 @@ from pathlib import Path
 import git
 import graphviz
 
+from git_forkmap import __version__
+
 BASE_COLOUR = "#7a9cc6"
 CURRENT_COLOUR = "#4a8f4a"
 BEHIND_COLOUR = "#c69a3a"
@@ -117,6 +119,7 @@ def build_graph(repo: git.Repo, base: str, branches: list[str], title: str | Non
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("-b", "--base", help="the branch the others fork from (default: main, then master)")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("-t", "--title", help="a title for the graph")
     parser.add_argument("-o", "--output", type=Path,
                         help="render to this file with dot, in the format its extension names (.svg, .png, ...), "
